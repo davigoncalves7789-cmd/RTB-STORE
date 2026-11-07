@@ -1,4 +1,23 @@
-export function CategoryTiles({ categorias, ativa, onSelecionar }) {
+import { Skeleton } from '../common/Skeleton'
+
+export function CategoryTiles({ categorias, ativa, onSelecionar, carregando }) {
+  if (carregando) {
+    return (
+      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <li
+            key={i}
+            className="flex flex-col items-center rounded-xl border border-transparent bg-creme p-4"
+          >
+            <Skeleton className="aspect-square w-full rounded-lg" />
+            <Skeleton className="mt-4 h-8 w-2/3" />
+            <Skeleton className="h-4 w-1/3" />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
       {categorias.map(({ slug, label, imagem, total }) => {

@@ -64,6 +64,8 @@ export function Footer() {
           <img
             src="/logo-raissa-thaynara.png"
             alt="Raissa Thaynara Beauty"
+            width="322"
+            height="174"
             className="h-16 w-auto"
           />
           <span className="h-px flex-1 bg-areia" />

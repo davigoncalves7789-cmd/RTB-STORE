@@ -59,7 +59,7 @@ export function Home() {
         </p>
       )}
 
-      {categorias.length > 1 && (
+      {(carregando || categorias.length > 1) && (
         <section aria-labelledby="titulo-categorias" className="mb-14">
           <div className="mb-6">
             <TituloSecao id="titulo-categorias">Nossas categorias</TituloSecao>
@@ -68,6 +68,7 @@ export function Home() {
             categorias={categorias}
             ativa={categoria}
             onSelecionar={selecionar}
+            carregando={carregando}
           />
         </section>
       )}

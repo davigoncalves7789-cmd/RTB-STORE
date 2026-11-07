@@ -54,6 +54,8 @@ export function Header() {
             <img
               src="/logo-raissa-thaynara.png"
               alt="Raissa Thaynara Beauty, ir para o início"
+              width="322"
+              height="174"
               className="h-14 w-auto sm:h-16"
             />
           </Link>

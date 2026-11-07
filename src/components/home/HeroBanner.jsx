@@ -24,7 +24,7 @@ function IconeSeta() {
 }
 
 export function HeroBanner() {
-  const { produtos } = useProducts()
+  const { produtos, carregando } = useProducts()
   const slides = produtos.filter((p) => p.imagens?.length).slice(0, MAX_SLIDES)
   const [indice, setIndice] = useState(0)
   const [pausado, setPausado] = useState(false)
@@ -40,6 +40,7 @@ export function HeroBanner() {
   }, [indice, pausado, slides.length])
 
   const atual = slides[indice]
+  const mostrarCarrossel = carregando || slides.length > 0
 
   return (
     <section aria-label="Destaques" className="mb-12 overflow-hidden rounded-2xl bg-creme">
@@ -55,7 +56,7 @@ export function HeroBanner() {
           <p className="mt-5 max-w-sm text-lg text-grafite">
             Produtos selecionados para realçar sua beleza.
           </p>
-          {atual && (
+          {atual ? (
             <Link
               to={`/produto/${atual.id}`}
               className="mt-8 inline-flex items-center gap-3 bg-dourado-escuro px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-tinta"
@@ -63,10 +64,12 @@ export function HeroBanner() {
               Comprar agora
               <IconeSeta />
             </Link>
+          ) : (
+            <div className="mt-8 h-12" aria-hidden="true" />
           )}
         </div>
 
-        {slides.length > 0 && (
+        {mostrarCarrossel && (
           <div
             role="region"
             aria-roledescription="carousel"
@@ -115,7 +118,7 @@ export function HeroBanner() {
               ))}
             </div>
 
-            <div className="mt-2 flex justify-center">
+            <div className="mt-2 flex h-[22px] justify-center">
               {slides.map((produto, i) => (
                 <button
                   key={produto.id}
