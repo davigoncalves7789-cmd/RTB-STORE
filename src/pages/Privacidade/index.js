@@ -1,0 +1,1 @@
+export { Privacidade } from './Privacidade'

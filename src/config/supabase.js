@@ -7,4 +7,6 @@ if (!env.supabaseUrl || !env.supabaseAnonKey) {
   )
 }
 
-export const supabase = createClient(env.supabaseUrl, env.supabaseAnonKey)
+export const supabase = createClient(env.supabaseUrl, env.supabaseAnonKey, {
+  auth: { flowType: 'pkce' },
+})

@@ -1,12 +1,9 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { MainLayout } from '../components/layout/MainLayout'
+import { LoginObrigatorio } from './LoginObrigatorio'
+import { env } from '../config/env'
 
-/**
- * Cada página é importada com `lazy()`, então o Vite gera um chunk JS
- * separado por rota. Quem visita a Home não baixa o código do Checkout —
- * isso é o que mantém o bundle inicial pequeno mesmo o app crescendo.
- */
 const Home = lazy(() => import('../pages/Home').then((m) => ({ default: m.Home })))
 const ProductPage = lazy(() =>
   import('../pages/ProductPage').then((m) => ({ default: m.ProductPage }))
@@ -18,13 +15,17 @@ const Favorites = lazy(() =>
 const Checkout = lazy(() =>
   import('../pages/Checkout').then((m) => ({ default: m.Checkout }))
 )
+const Admin = lazy(() =>
+  import('../pages/Admin').then((m) => ({ default: m.Admin }))
+)
+const Privacidade = lazy(() =>
+  import('../pages/Privacidade').then((m) => ({ default: m.Privacidade }))
+)
 
 function CarregandoPagina() {
   return <div className="mx-auto max-w-6xl px-4 py-10 text-neutral-400">Carregando…</div>
 }
-const Admin = lazy(() =>
-  import('../pages/Admin').then((m) => ({ default: m.Admin }))
-)
+
 export function AppRoutes() {
   return (
     <Suspense fallback={<CarregandoPagina />}>
@@ -34,7 +35,19 @@ export function AppRoutes() {
           <Route path="/produto/:id" element={<ProductPage />} />
           <Route path="/carrinho" element={<Cart />} />
           <Route path="/favoritos" element={<Favorites />} />
-          <Route path="/checkout" element={<Checkout />} />
+          <Route
+            path="/checkout"
+            element={
+              env.exigirLogin ? (
+                <LoginObrigatorio>
+                  <Checkout />
+                </LoginObrigatorio>
+              ) : (
+                <Checkout />
+              )
+            }
+          />
+          <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/admin" element={<Admin />} />
         </Route>
       </Routes>

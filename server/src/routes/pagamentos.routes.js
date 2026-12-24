@@ -3,6 +3,7 @@ import { Payment } from 'mercadopago';
 import { randomUUID } from 'node:crypto';
 import { mercadoPagoClient } from '../config/mercadoPago.js';
 import { supabase } from '../config/supabase.js';
+import { exigirLogin } from '../middleware/exigirLogin.js';
 
 const router = Router();
 
@@ -10,7 +11,7 @@ const CAMPOS_CLIENTE = ['nome', 'telefone', 'cep', 'rua', 'numero', 'bairro', 'c
 
 const limpar = (valor, max = 100) => String(valor ?? '').trim().slice(0, max);
 
-router.post('/processar', async (req, res) => {
+router.post('/processar', exigirLogin, async (req, res) => {
   try {
     const { formData, itens, cliente, idempotencyKey } = req.body;
 
@@ -81,6 +82,7 @@ router.post('/processar', async (req, res) => {
         additional_info: { items: itensValidados },
         metadata: {
           pedido_id: pedidoId,
+          usuario_id: req.usuario.id,
           cliente: dadosCliente,
           itens: itensValidados.map(({ id, quantity }) => ({ id, quantity })),
         },

@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function IconeCartao() {
   return (
     <svg
@@ -72,6 +74,11 @@ export function Footer() {
         </div>
         <p className="mt-6 text-center text-xs text-grafite">
           © {new Date().getFullYear()} Raissa Thaynara Beauty. Todos os direitos reservados.
+        </p>
+        <p className="mt-2 text-center text-xs">
+          <Link to="/privacidade" className="text-grafite underline hover:text-dourado-escuro">
+            Política de Privacidade
+          </Link>
         </p>
       </div>
     </footer>
